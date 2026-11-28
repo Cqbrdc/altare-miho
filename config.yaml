@@ -1,0 +1,8 @@
+mixed-port: 8080
+allow-lan: true
+mode: rule
+log-level: info
+
+proxies: []
+rules:
+  - MATCH,DIRECT
