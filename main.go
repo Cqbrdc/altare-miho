@@ -2,16 +2,21 @@ package main
 
 import (
 	"fmt"
-	"os/exec"
+	"net/http"
+	"os"
 )
 
 func main() {
-	// Run the Mihomo binary (assumed to be named 'mihomo' and placed in the same directory as this executable).
-	// The configuration file 'config.yaml' is expected to be in the same directory as well.
-	cmd := exec.Command("./mihomo", "-f", "config.yaml")
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	if err := cmd.Run(); err != nil {
-		fmt.Fprintf(os.Stderr, "mihomo run failed: %v\n", err)
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintln(w, "Hello from Altare Go runtime!")
+	})
+
+	if err := http.ListenAndServe(":"+port, nil); err != nil {
+		fmt.Println("server error:", err)
 	}
 }
