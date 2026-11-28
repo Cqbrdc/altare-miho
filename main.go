@@ -18,8 +18,11 @@ func main() {
 	}
 
 	// Helps diagnose Altare HTTPS/domain binding issues.
-	fmt.Printf("PORT=%q SERVER_PORT=%q listening on %q\n",
-		os.Getenv("PORT"), os.Getenv("SERVER_PORT"), port)
+	fmt.Printf("PORT=%q SERVER_PORT=%q ALTARE_URL=%q listening on %q\n",
+		os.Getenv("PORT"),
+		os.Getenv("SERVER_PORT"),
+		os.Getenv("ALTARE_URL"),
+		port)
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, "Hello from Altare Go runtime!")
