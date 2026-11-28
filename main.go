@@ -7,7 +7,12 @@ import (
 )
 
 func main() {
-	port := os.Getenv("PORT")
+	// Altare exposes the app on a primary port via SERVER_PORT.
+	// Fall back to PORT for other runtimes, then 8080 locally.
+	port := os.Getenv("SERVER_PORT")
+	if port == "" {
+		port = os.Getenv("PORT")
+	}
 	if port == "" {
 		port = "8080"
 	}
@@ -16,7 +21,7 @@ func main() {
 		fmt.Fprintln(w, "Hello from Altare Go runtime!")
 	})
 
-	if err := http.ListenAndServe(":"+port, nil); err != nil {
+	if err := http.ListenAndServe("0.0.0.0:"+port, nil); err != nil {
 		fmt.Println("server error:", err)
 	}
 }
